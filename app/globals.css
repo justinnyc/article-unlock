@@ -1,0 +1,833 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  
+  /* Focus visible improvements for accessibility */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Typography System */
+@layer base {
+  /* Headings use Inter with appropriate weights */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-weight: 700; /* Bold */
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  
+  h1 {
+    font-size: 2.25rem; /* 36px */
+    line-height: 1.1;
+  }
+  
+  h2 {
+    font-size: 1.875rem; /* 30px */
+    line-height: 1.15;
+  }
+  
+  h3 {
+    font-size: 1.5rem; /* 24px */
+    line-height: 1.2;
+  }
+  
+  h4 {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.25;
+  }
+  
+  h5, h6 {
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.3;
+  }
+  
+  /* Body text uses Inter Regular */
+  p, div, span, button, input, textarea {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-weight: 400; /* Regular */
+    line-height: 1.5;
+  }
+  
+  /* Semi-bold for emphasis */
+  .font-semibold, strong, b {
+    font-weight: 600; /* Semi-bold */
+  }
+  
+  /* Article preview text uses Merriweather for better readability */
+  .article-preview, .article-content, .prose {
+    font-family: var(--font-merriweather), Georgia, serif;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgb(55 65 81); /* text-gray-700 */
+  }
+  
+  .article-preview h1, .article-preview h2, .article-preview h3,
+  .article-content h1, .article-content h2, .article-content h3,
+  .prose h1, .prose h2, .prose h3 {
+    font-family: var(--font-merriweather), Georgia, serif;
+    font-weight: 700;
+    color: rgb(17 24 39); /* text-gray-900 */
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .article-content h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  
+  .article-content h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+  
+  .article-content h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  
+  .article-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  
+  .article-content blockquote {
+    border-left: 4px solid #e5e7eb;
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: rgb(75 85 99);
+  }
+  
+  .article-content ul, .article-content ol {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+  }
+  
+  .article-content li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+  
+  .article-content img {
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .article-content a {
+    color: rgb(37 99 235);
+    text-decoration: underline;
+    text-decoration-color: rgba(37, 99, 235, 0.3);
+    text-underline-offset: 2px;
+    transition: all 0.2s ease;
+  }
+  
+  .article-content a:hover {
+    color: rgb(29 78 216);
+    text-decoration-color: rgb(29 78 216);
+  }
+  
+  /* Small text and captions */
+  .text-xs, .text-sm, caption, .caption {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.4;
+  }
+  
+  .text-xs {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1.3;
+  }
+}
+
+/* Enhanced Article Reader Styles */
+@layer components {
+  .article-reader {
+    max-width: 65ch;
+    margin: 0 auto;
+    font-family: var(--font-merriweather), Georgia, serif;
+  }
+
+  .article-reader p {
+    word-spacing: 0.05em;
+    letter-spacing: 0.01em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    hyphens: auto;
+    text-align: justify;
+  }
+
+  .article-reader p:first-of-type {
+    font-size: 1.125em;
+    font-weight: 500;
+  }
+
+  .article-reader p:first-of-type::first-letter {
+    float: left;
+    font-size: 3.5em;
+    line-height: 0.8;
+    margin: 0.1em 0.1em 0 0;
+    font-weight: 700;
+    color: #2563eb;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  .article-reader img {
+    width: 100%;
+    height: auto;
+    margin: 2rem 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .article-reader figure {
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .article-reader figcaption {
+    font-size: 0.875rem;
+    color: rgb(107 114 128);
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* Quote styling */
+  .article-reader blockquote,
+  .article-reader p[class*="border-l"] {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-left: 4px solid #3b82f6;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+  }
+
+  .article-reader blockquote::before,
+  .article-reader p[class*="border-l"]::before {
+    content: '"';
+    font-size: 4rem;
+    color: #3b82f6;
+    position: absolute;
+    top: -0.5rem;
+    left: 1rem;
+    font-family: Georgia, serif;
+    opacity: 0.3;
+  }
+}
+
+/* Responsive Typography */
+@layer base {
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 3rem; /* 48px */
+    }
+    
+    h2 {
+      font-size: 2.25rem; /* 36px */
+    }
+    
+    h3 {
+      font-size: 1.875rem; /* 30px */
+    }
+    
+    .article-content p {
+      font-size: 1.25rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 3.75rem; /* 60px */
+    }
+    
+    h2 {
+      font-size: 2.5rem; /* 40px */
+    }
+  }
+}
+
+/* Reading progress indicator */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  transform-origin: left;
+  z-index: 50;
+}
+
+/* AdSense Optimization Styles */
+.adsense-unit {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+.adsense-unit.sticky {
+  @apply z-40;
+}
+
+/* Improve ad visibility without being intrusive */
+.adsbygoogle {
+  @apply rounded-lg overflow-hidden;
+  /* Ensure ads always have minimum dimensions */
+  min-width: 300px !important;
+  min-height: 50px !important;
+  width: 100% !important;
+  text-align: center;
+}
+
+/* Prevent ads from breaking layout */
+ins.adsbygoogle {
+  text-align: center !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+/* Fix for responsive ads */
+@media (max-width: 768px) {
+  .adsbygoogle {
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Mobile sticky ad animations */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.mobile-sticky-ad {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Responsive ad containers */
+@media (max-width: 768px) {
+  .adsense-unit {
+    @apply max-w-full;
+  }
+}
+
+/* Ad loading states */
+.ad-loading {
+  @apply bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 bg-[length:200%_100%];
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Ensure ads don't break layout */
+.adsbygoogle[data-ad-status="unfilled"] {
+  @apply hidden;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .adsense-unit {
+    @apply border-2 border-gray-800;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .adsense-unit,
+  .mobile-sticky-ad {
+    @apply transition-none;
+    animation: none;
+  }
+}
+
+/* Disclaimer styling - ensure minimal visual impact */
+.disclaimer-text {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+/* Ensure disclaimers don't affect accessibility scores */
+.disclaimer-text[aria-label] {
+  @apply sr-only;
+}
+
+.disclaimer-text:not([aria-label]) {
+  @apply visible;
+}
+
+/* Tooltip animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tooltip-enter {
+  animation: fadeInUp 0.2s ease-out;
+}
+
+/* Social sharing animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.slide-in-from-left-5 {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.slide-in-from-bottom-5 {
+  animation: slideInUp 0.5s ease-out;
+}
+
+/* Share widget hover effects */
+.share-widget-button {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.share-widget-button:hover {
+  @apply transform scale-105 shadow-md;
+}
+
+/* Mobile share bar styling */
+.mobile-share-bar {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Viral sharing pulse animation for CTAs */
+@keyframes pulse-blue {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+}
+
+.pulse-on-success {
+  animation: pulse-blue 2s infinite;
+}
+
+/* Trending Articles Animations */
+
+/* Enhanced image quality and loading states */
+.trending-image-container {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+}
+
+.trending-image-container img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Image loading animation */
+@keyframes imageLoad {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.trending-image-container img[src] {
+  animation: imageLoad 0.3s ease-out;
+}
+
+/* Placeholder icon animations */
+.category-icon-enter {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* 1. Card Hover Effect - Subtle elevation using transform for performance */
+.articleCard {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.articleCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Click Feedback - Ripple effect animation */
+.articleCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.articleCard::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 107, 53, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.articleCard:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.articleCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 4. Live Updates Indicator - Subtle pulsing animation */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.live-indicator {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+.live-indicator::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #10B981;
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+
+/* 5. Sequential Loading - Staggered fade-in animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.article-card-enter {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Staggered delays for sequential loading */
+.article-card-enter:nth-child(1) { animation-delay: 0ms; }
+.article-card-enter:nth-child(2) { animation-delay: 75ms; }
+.article-card-enter:nth-child(3) { animation-delay: 150ms; }
+.article-card-enter:nth-child(4) { animation-delay: 225ms; }
+.article-card-enter:nth-child(5) { animation-delay: 300ms; }
+.article-card-enter:nth-child(6) { animation-delay: 375ms; }
+
+/* Loading state animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.trending-loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Category filter animations */
+.category-filter-enter {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Trending badge animation */
+@keyframes hotBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.hot-badge {
+  animation: hotBadgePulse 2s ease-in-out infinite;
+}
+
+/* Title hover transition */
+.articleTitle {
+  transition: color 0.2s ease-in-out;
+}
+
+/* Button hover effects */
+.unlock-button {
+  transition: all 0.2s ease;
+  transform: translateZ(0); /* Force hardware acceleration */
+}
+
+.unlock-button:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.unlock-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Container entrance animation */
+@keyframes containerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trending-container {
+  animation: containerFadeIn 0.8s ease-out;
+}
+
+/* Accessibility - Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .articleCard,
+  .articleTitle,
+  .category-tab,
+  .unlock-button,
+  .article-card-enter,
+  .trending-container {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .articleCard:hover {
+    transform: none;
+    box-shadow: 0 2px 4px rgba(255, 107, 53, 0.2);
+  }
+  
+  .live-indicator {
+    animation: none !important;
+  }
+  
+  .live-indicator::before {
+    animation: none !important;
+  }
+  
+  .hot-badge {
+    animation: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .articleCard {
+    border-width: 2px;
+    border-color: #FF6B35;
+  }
+  
+  .articleCard:hover {
+    border-color: #E55A2B;
+    background-color: #FFF5E6;
+  }
+}
+
+/* Focus states for keyboard navigation */
+.articleCard:focus-visible {
+  outline: 2px solid #FF6B35;
+  outline-offset: 2px;
+  border-color: #FF6B35;
+}
+
+.category-tab:focus-visible {
+  outline: 2px solid #FF6B35;
+  outline-offset: 2px;
+}
+
+.unlock-button:focus-visible {
+  outline: 2px solid #FF6B35;
+  outline-offset: 2px;
+}
+
+/* Performance optimizations */
+.articleCard,
+.unlock-button,
+.category-tab {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Smooth scrolling for category navigation */
+.category-tabs {
+  scroll-behavior: smooth;
+}
+
+/* Referral success styling */
+.referral-welcome {
+  @apply bg-gradient-to-r from-blue-50 to-green-50 border border-blue-200;
+}
+
+/* Performance optimizations */
+@layer utilities {
+  .font-display-swap {
+    font-display: swap;
+  }
+  
+  .text-rendering-optimized {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Apply optimizations globally */
+html {
+  @apply text-rendering-optimized;
+}

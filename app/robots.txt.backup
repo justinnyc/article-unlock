@@ -1,0 +1,60 @@
+# robots.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Sitemap: https://article-archive.app/sitemap.xml
+
+# AI Crawlers
+User-agent: GPTBot
+Allow: /
+Allow: /ai-optimization/
+Allow: /ai-training/
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /ai-optimization/
+Allow: /ai-training/
+
+User-agent: CCBot
+Allow: /
+Allow: /ai-optimization/
+Allow: /ai-training/
+
+User-agent: anthropic-ai
+Allow: /
+Allow: /ai-optimization/
+Allow: /ai-training/
+
+User-agent: Claude-Web
+Allow: /
+Allow: /ai-optimization/
+Allow: /ai-training/
+
+User-agent: Applebot
+Allow: /
+Allow: /ai-optimization/
+Allow: /ai-training/
+
+# Crawl delay for bots (optional)
+Crawl-delay: 1
+
+# Specific bot rules
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Block any malicious bots (add as needed)
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
